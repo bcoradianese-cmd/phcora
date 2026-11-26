@@ -7,7 +7,7 @@
 <meta name="description" content="Bautista Cora, fotógrafo deportivo en Buenos Aires. Rugby, hockey, básquet y eventos. Pumas 7s, Yaguaretés, Pampas, Leonas, Boca Básquet y URBA Top 14.">
 <meta property="og:title" content="phcora · Fotografía deportiva">
 <meta property="og:description" content="La emoción del partido, contada en fotos. Rugby, hockey, básquet y eventos en Buenos Aires.">
-<meta property="og:image" content="img/hero-copa.jpg">
+<meta property="og:image" content="hero-copa.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -117,7 +117,7 @@ footer{border-top:1px solid var(--line);padding:28px 16px;text-align:center;colo
 
 <main>
 <section class="hero" id="inicio">
-<img src="img/hero-copa.jpg" alt="Jugadores de Newman levantan la copa del URBA Top 14" fetchpriority="high">
+<img src="hero-copa.jpg" alt="Jugadores de Newman levantan la copa del URBA Top 14" fetchpriority="high">
 <div class="wrap">
 <p class="kick">Fotografía deportiva · Buenos Aires</p>
 <h1 class="disp">La emoción del partido, contada en fotos.</h1>
@@ -157,9 +157,9 @@ footer{border-top:1px solid var(--line);padding:28px 16px;text-align:center;colo
 <p style="margin:0;max-width:440px;color:var(--mut)">De la previa a la vuelta olímpica: la tribuna, el try que define y la copa. Final URBA Top 14 y Copa Desarrollo URBA 2026.</p>
 </div>
 <div class="trio">
-<img src="img/f-andas.jpg" alt="Capitán de Los Búhos en andas con la copa" loading="lazy">
-<img src="img/f-try.jpg" alt="Try en palomita en la final del Top 14 con la tribuna reaccionando" loading="lazy">
-<img src="img/f-reflejo.jpg" alt="La copa del Top 14 refleja la tribuna" loading="lazy">
+<img src="f-andas.jpg" alt="Capitán de Los Búhos en andas con la copa" loading="lazy">
+<img src="f-try.jpg" alt="Try en palomita en la final del Top 14 con la tribuna reaccionando" loading="lazy">
+<img src="f-reflejo.jpg" alt="La copa del Top 14 refleja la tribuna" loading="lazy">
 </div>
 </div>
 </section>
@@ -185,22 +185,22 @@ footer{border-top:1px solid var(--line);padding:28px 16px;text-align:center;colo
 <section class="band" id="sobre-mi">
 <div class="wrap about">
 <div class="pics">
-<img class="main" src="img/yo-prensa.jpg" alt="Bautista Cora con la cámara y la pechera de prensa URBA" loading="lazy">
-<img class="inset" src="img/yo-pateando.jpg" alt="Bautista Cora pateando con la camiseta de GEI" loading="lazy">
+<img class="main" src="yo-prensa.jpg" alt="Bautista Cora con la cámara y la pechera de prensa URBA" loading="lazy">
+<img class="inset" src="yo-pateando.jpg" alt="Bautista Cora pateando con la camiseta de GEI" loading="lazy">
 </div>
 <div class="txt">
 <p class="kick">Sobre mí</p>
-<h2 class="disp" style="margin-bottom:24px">Juego rugby. Por eso sé dónde va a pasar la jugada.</h2>
-<p>Soy Bautista Cora, tengo 25 años y soy de San Antonio de Padua. Juego rugby en Gimnasia y Esgrima de Ituzaingó, donde también cubro rugby y hockey, y escribo para Rugby Champagne.</p>
-<p>Cubrí entrenamientos de Pumas 7s y Yaguaretés, el captain's run de Pampas, Las Leonas, Los Leones, Boca Básquet y finales del URBA. Busco la jugada, pero también lo que pasa entre jugada y jugada: el abrazo, el grito, la tribuna.</p>
-<p>Estudio Derecho, así que trabajo con autorizaciones claras de clubes y familias.</p>
+<h2 class="disp" style="margin-bottom:24px">Bautista Cora</h2>
+<p>Soy Bautista Cora, fotógrafo deportivo y de eventos con base en Buenos Aires. Me especializo en rugby, hockey y básquet, con coberturas para selecciones nacionales, franquicias profesionales, clubes y medios.</p>
+<p>Trabajé como prensa acreditada de la URBA y cubrí entrenamientos y partidos de Pumas 7s, Yaguaretés, Pampas, Las Leonas, Los Leones y Boca Básquet. Además, colaboro como redactor y fotógrafo en Rugby Champagne.</p>
+<p>Mi experiencia como jugador me permite anticipar la jugada y registrar tanto la acción como la emoción del partido, con material de calidad profesional y entregas a tiempo.</p>
 <a class="btn btn-o" href="https://instagram.com/phcora_">Seguime en Instagram</a>
 </div>
 </div>
 </section>
 
 <section class="cta" id="contacto">
-<img src="img/r-humo.jpg" alt="" aria-hidden="true" loading="lazy">
+<img src="r-humo.jpg" alt="" aria-hidden="true" loading="lazy">
 <div class="wrap">
 <h2 class="disp">¿Tenés un partido?</h2>
 <p>Escribime y armamos la cobertura. Respondo en el día.</p>
@@ -270,9 +270,9 @@ const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&q
 function render(){
   tabs.innerHTML=T.map(([id,l])=>`<button type="button" data-c="${id}" aria-pressed="${id===cat}">${l}</button>`).join('');
   vis=P.filter(p=>cat==='todo'||p[0]===cat);
-  grid.innerHTML=vis.map((p,i)=>`<button type="button" data-i="${i}" aria-label="Ampliar: ${esc(p[2])}"><img src="img/${p[1]}.jpg" alt="${esc(p[2])}" loading="lazy"></button>`).join('');
+  grid.innerHTML=vis.map((p,i)=>`<button type="button" data-i="${i}" aria-label="Ampliar: ${esc(p[2])}"><img src="${p[1]}.jpg" alt="${esc(p[2])}" loading="lazy"></button>`).join('');
 }
-function show(i){cur=(i+vis.length)%vis.length;lbi.src='img/'+vis[cur][1]+'.jpg';lbi.alt=vis[cur][2];}
+function show(i){cur=(i+vis.length)%vis.length;lbi.src=''+vis[cur][1]+'.jpg';lbi.alt=vis[cur][2];}
 function open(i){last=document.activeElement;show(i);lb.classList.add('on');document.getElementById('lbx').focus();}
 function close(){lb.classList.remove('on');if(last)last.focus();}
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;render();});
