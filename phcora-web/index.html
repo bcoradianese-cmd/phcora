@@ -227,12 +227,12 @@ footer{border-top:1px solid var(--line);padding:28px 16px;text-align:center;colo
 <script>
 {
 const P=[
-['rugby','r-humo','Jugador de Pampas sale entre el humo'],
+['rugby|selecciones','r-humo','Jugador de Pampas sale entre el humo'],
 ['finales','r-palomita','Corrida con el rival tirándose de palomita y la tribuna atrás'],
 ['hockey','h-atajada','Atajada de la arquera de Las Leonas'],
 ['rugby','r-barro','Try en el barro'],
 ['basquet','b-volcada','Volcada con los hinchas de Boca detrás del tablero'],
-['byn','bn-pase','Pase del medio scrum en blanco y negro'],
+['byn|selecciones','bn-pase','Pase del medio scrum en el entrenamiento de la UAR, en blanco y negro'],
 ['rugby','r-sonrisa','Jugador de Pampas sonriendo'],
 ['hockey','h-gol','Festejo de gol en hockey'],
 ['rugby','r-vuelta','Jugador dado vuelta en el tackle'],
@@ -241,7 +241,7 @@ const P=[
 ['basquet','b-bandeja','Bandeja de Boca entre cuatro rivales'],
 ['rugby','r-lineout','Line-out en el aire'],
 ['hockey','h-disputa','Disputa de hockey entre tres jugadoras'],
-['byn','bn-uar','Entrenamiento de la UAR en blanco y negro'],
+['byn|selecciones','bn-uar','Entrenamiento de la UAR en blanco y negro'],
 ['rugby','r-try','Try en palomita de GEI'],
 ['basquet','b-tiro','Tiro de Regatas con la estrella de fondo'],
 ['rugby','r-escape','Jugador se escapa sonriendo'],
@@ -260,16 +260,32 @@ const P=[
 ['byn','bn-piernas','Piernas y palos de hockey en blanco y negro'],
 ['finales','f-aire','Disputa aérea con la tribuna atrás'],
 ['byn','bn-visa','Camiseta de Las Leonas en blanco y negro'],
-['finales','f-tribuna','Jugador frente a la tribuna con banderas']
+['finales','f-tribuna','Jugador frente a la tribuna con banderas'],
+['hockey','hk-01','Leona conduce la bocha frente a la arquera'],
+['hockey','hk-11','Disputa de la bocha en GEI contra San Albano'],
+['hockey','hk-02','Retrato de una Leona en el entrenamiento'],
+['hockey','hk-08','Jugadora de GEI se tira a la bocha contra CASI'],
+['hockey','hk-03','Disputa en el entrenamiento de Las Leonas'],
+['byn','hk-07','El equipo de GEI corriendo, en blanco y negro'],
+['hockey','hk-10','Conducción baja de una jugadora de GEI'],
+['hockey','hk-09','Duelo por la bocha contra CASI'],
+['hockey','hk-12','Disputa frente a la tribuna de GEI'],
+['hockey','hk-04','Dos Leonas pelean la bocha'],
+['hockey','hk-06','Jugadora de GEI concentrada en la jugada'],
+['hockey','hk-13','Duelo cara a cara en la final de la jugada'],
+['selecciones','sel-pumas-lineout','Line-out en el entrenamiento de Los Pumas 7s'],
+['selecciones','sel-yagua-1','Jugadora de Las Yaguaretés con la pelota'],
+['selecciones','sel-pumas-pase','Pase en el entrenamiento de Los Pumas 7s'],
+['selecciones','sel-yagua-2','Ejercicio de tackle de Las Yaguaretés']
 ];
-const T=[['todo','Todo'],['rugby','Rugby'],['finales','Finales'],['hockey','Hockey'],['basquet','Básquet'],['byn','Blanco y negro']];
+const T=[['todo','Todo'],['selecciones','Selecciones'],['rugby','Rugby'],['finales','Finales'],['hockey','Hockey'],['basquet','Básquet'],['byn','Blanco y negro']];
 const tabs=document.getElementById('tabs'),grid=document.getElementById('grid');
 const lb=document.getElementById('lb'),lbi=document.getElementById('lbimg');
 let cat='todo',vis=[],cur=0,last=null;
 const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function render(){
   tabs.innerHTML=T.map(([id,l])=>`<button type="button" data-c="${id}" aria-pressed="${id===cat}">${l}</button>`).join('');
-  vis=P.filter(p=>cat==='todo'||p[0]===cat);
+  vis=P.filter(p=>cat==='todo'||p[0].split('|').includes(cat));
   grid.innerHTML=vis.map((p,i)=>`<button type="button" data-i="${i}" aria-label="Ampliar: ${esc(p[2])}"><img src="${p[1]}.jpg" alt="${esc(p[2])}" loading="lazy"></button>`).join('');
 }
 function show(i){cur=(i+vis.length)%vis.length;lbi.src=''+vis[cur][1]+'.jpg';lbi.alt=vis[cur][2];}
